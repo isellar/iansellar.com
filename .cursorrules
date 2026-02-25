@@ -1,0 +1,446 @@
+# Cursor Rules - AI Development Guidelines
+
+These rules guide Claude and other AI assistants in maintaining consistency and quality when developing this Next.js portfolio website.
+
+## Project Overview
+
+- **Name:** iansellar.com - Interactive Resume & Portfolio
+- **Tech:** Next.js 14, TypeScript, Tailwind CSS, Vercel
+- **Purpose:** AI-driven personal website showcasing engineering expertise
+- **Architecture:** Data-driven, type-safe, minimal custom logic
+
+## Core Principles
+
+1. **Type Safety First** - Full TypeScript, strict mode, no `any`
+2. **Data-Driven** - Content in JSON, components render data
+3. **Consistency** - Follow established patterns exactly
+4. **Clarity** - Code should be self-documenting
+5. **Accessibility** - WCAG 2.1 AA compliant
+6. **Performance** - Minimal JavaScript, Tailwind only
+
+## File Structure & Patterns
+
+### Directory Organization
+
+```
+app/              - Next.js App Router (routes)
+components/       - Reusable React components
+lib/
+  ├── types/      - TypeScript interfaces
+  ├── utils/      - Utility functions
+  └── hooks/      - Custom React hooks
+content/          - JSON data files
+public/           - Static assets
+```
+
+### Component Pattern (STRICT)
+
+All React components must follow this exact structure:
+
+```typescript
+'use client';  // Only if interactive, otherwise omit
+
+import React from 'react';
+import { cn } from '@/lib/utils/cn';
+
+interface ComponentNameProps {
+  /** Describe each prop */
+  required: string;
+  optional?: boolean;
+}
+
+/**
+ * One-line description
+ * 
+ * Longer description explaining purpose and usage
+ * 
+ * @param props - Component props
+ * @returns JSX.Element
+ * 
+ * @example
+ * <ComponentName required="value" optional={true} />
+ */
+export const ComponentName: React.FC<ComponentNameProps> = ({
+  required,
+  optional = false,
+}) => {
+  return (
+    <div className={cn('base-classes', {
+      'conditional': optional,
+    })}>
+      {/* Content */}
+    </div>
+  );
+};
+```
+
+**Rules:**
+- Always use `React.FC<Props>` with explicit prop typing
+- Always include JSDoc with @param, @returns, @example
+- Import `cn` for class merging
+- Use `interface` for props (ending with `Props`)
+- Only use `'use client'` when component needs interactivity
+- No default exports
+
+### TypeScript Rules
+
+**REQUIRED:**
+- Explicit return types on all functions: `function(): ReturnType { }`
+- Explicit prop types on all components: `React.FC<Props>`
+- Interfaces for object types: `interface Name { }`
+- No `any` - use `unknown` and narrow
+
+**Naming:**
+- Interfaces: `PascalCase` without prefix
+- Functions: `camelCase`
+- Constants: `UPPER_SNAKE_CASE`
+- Never use Hungarian notation
+
+**Example:**
+```typescript
+// GOOD
+interface Resume {
+  name: string;
+  experience: Experience[];
+}
+
+function getResume(id: string): Promise<Resume> {
+  // Implementation
+}
+
+// BAD
+interface IResume {
+  name: string;
+  experience: any[];
+}
+
+function getResume(id: any) {
+  // Implementation
+}
+```
+
+## Styling Rules
+
+### Use Tailwind ONLY
+
+- **Tailwind classes only** - No custom CSS except `app/globals.css`
+- **No CSS-in-JS** - Never use styled-components, emotion, etc.
+- **No inline styles** - Use Tailwind classes exclusively
+- **Use `cn` utility** - Merge classes with `cn()` from `@/lib/utils/cn`
+
+**Custom utilities (in `app/globals.css`):**
+- `.container-custom` - Max-width container with padding
+- `.section-padding` - Consistent vertical padding
+- `.gradient-text` - Gradient text effect
+- `.card-base` - Card styling
+- `.button-base` - Button styling
+
+### Color Scheme
+
+- **Primary:** `primary-600` (purple #9333EA)
+- **Accent:** `accent` (#7C3AED)
+- **Text Light:** `gray-900` on light, `gray-50` on dark
+- **Borders:** `gray-200` (light), `gray-800` (dark)
+
+### Dark Mode
+
+Always support dark mode:
+```typescript
+<div className="text-gray-900 dark:text-gray-50">
+  {/* Light: dark text, Dark: light text */}
+</div>
+```
+
+### Responsive Design
+
+Mobile-first approach:
+```typescript
+<div className="text-sm sm:text-base md:text-lg">
+  {/* 1. Mobile: small */}
+  {/* 2. Tablet (640px): base */}
+  {/* 3. Desktop (768px): large */}
+</div>
+```
+
+## Naming Conventions
+
+| Item | Convention | Example |
+|------|-----------|---------|
+| Components | PascalCase | `ProjectCard.tsx` |
+| Functions | camelCase | `formatDate()` |
+| Constants | UPPER_SNAKE_CASE | `MAX_ITEMS` |
+| Files | Match export | `Button.tsx` |
+| Variables | camelCase | `projectData` |
+| Interfaces | PascalCase | `Resume`, `Project` |
+| CSS classes | kebab-case | `text-lg`, `card-base` |
+
+## Content & Data
+
+### Resume Data (`content/resume.json`)
+
+Structure:
+```typescript
+{
+  personal: { name, title, location, summary, links };
+  experience: Array<{ company, position, location, startDate, endDate, description, highlights[], technologies[] }>;
+  skills: { technical[], soft[], languages[] };
+  education: Array<{ school, degree, year }>;
+  volunteering: Array<{ organization, position, startDate, endDate, description }>;
+}
+```
+
+**Rules:**
+- Use ISO date format where possible (startDate: "July 2025")
+- Highlights: 3-5 bullet points per job
+- Technologies: List main technologies used
+- No missing fields (use "" if needed)
+
+### Project Data (`content/projects.json`)
+
+Structure:
+```typescript
+{
+  projects: Array<{
+    id, title, description, technologies[], featured, links, date?
+  }>;
+}
+```
+
+**Rules:**
+- id: lowercase, hyphenated (e.g., "ai-resume-builder")
+- featured: true/false (max 3-4 featured)
+- technologies: 3-5 main tech
+- links: Array of { label, url }
+
+## Imports
+
+**Order by category (separated by blank lines):**
+
+```typescript
+// 1. External dependencies
+import React from 'react';
+import { useState } from 'react';
+
+// 2. Next.js
+import Link from 'next/link';
+import Image from 'next/image';
+
+// 3. Internal utilities
+import { cn } from '@/lib/utils/cn';
+import { useTheme } from '@/lib/hooks/useTheme';
+
+// 4. Components
+import { Button } from '@/components/Button';
+import { Card } from '@/components/Card';
+
+// 5. Types (use import type)
+import type { Resume } from '@/lib/types/resume';
+```
+
+## Comments & Documentation
+
+**JSDoc on all exports:**
+```typescript
+/**
+ * Brief description
+ * 
+ * Longer explanation if needed.
+ * 
+ * @param param - Description
+ * @returns Description of return value
+ * @example
+ * functionName('value');
+ */
+```
+
+**Inline comments only for "why", not "what":**
+```typescript
+// GOOD - explains intent
+// Detect dark mode preference before hydration to prevent flash
+const isDark = getSystemPreference();
+
+// BAD - just repeats code
+// Get the system preference
+const isDark = getSystemPreference();
+```
+
+## Testing Expectations
+
+Before suggesting changes, ensure:
+- [ ] No TypeScript errors (`npm run type-check`)
+- [ ] Follows all rules in this file
+- [ ] Mobile responsive (test at 375px, 768px, 1024px)
+- [ ] Dark mode works
+- [ ] Accessible (keyboard nav, focus states, contrast)
+- [ ] No console errors
+
+## React/Next.js Rules
+
+### Server vs Client Components
+
+- **Default to Server Components** - Most of the site should be server-rendered
+- **Client Components sparingly** - Only for interactivity, hooks, event listeners
+- **Use `'use client'` directive** - At top of file if component needs it
+
+```typescript
+// Server Component (default)
+export const ProjectCard: React.FC<Props> = ({ data }) => {
+  return <div>{/* No hooks, no interactivity */}</div>;
+};
+
+// Client Component (when needed)
+'use client';
+export const DarkModeToggle: React.FC = () => {
+  const [isDark, setIsDark] = useState(false); // Requires client
+  return <button onClick={() => setIsDark(!isDark)}>Toggle</button>;
+};
+```
+
+### Metadata
+
+Configure in page files:
+```typescript
+export const metadata: Metadata = {
+  title: 'Page Title',
+  description: 'SEO description',
+};
+```
+
+### No Dynamic Imports Unless Necessary
+
+- Prefer static imports
+- Use `dynamic()` only for heavy components
+
+## Performance Rules
+
+1. **No unused imports** - Remove all `Unexpected 'import'` warnings
+2. **No console logs in production code** - Remove debug logs
+3. **Optimize images** - Use `<Image>` component, provide width/height
+4. **Minimal dependencies** - Justify every package
+5. **Tree-shaking friendly** - Use named exports
+
+## Accessibility Requirements
+
+- **WCAG 2.1 AA compliance**
+- Semantic HTML (`<button>` not `<div onClick>`)
+- Proper heading hierarchy (h1 → h2 → h3)
+- Color contrast ≥ 4.5:1
+- Keyboard navigation support
+- Focus indicators visible
+- Alt text on images
+- ARIA labels where needed
+
+## Common Tasks & Patterns
+
+### Adding a New Page
+
+1. Create `app/page-name/page.tsx`
+2. Add metadata export
+3. Use `container-custom` and `section-padding` classes
+4. Update navigation in `components/Navigation.tsx`
+
+### Adding a Component
+
+1. Create in `components/ComponentName.tsx`
+2. Follow component pattern exactly
+3. Use `cn()` for class merging
+4. Include JSDoc
+5. Export as named export
+
+### Updating Content
+
+1. Edit JSON in `content/`
+2. Component automatically reflects changes
+3. No component changes needed
+4. Test in browser
+
+## Git & Commits
+
+**Message format:**
+```
+feat: description
+fix: description
+refactor: description
+docs: description
+content: description
+```
+
+**Examples:**
+```
+feat: add dark mode toggle to navigation
+content: update resume with new experience
+fix: resolve dark mode persistence issue
+refactor: extract timeline component
+```
+
+## Forbidden Practices
+
+🚫 **NEVER do these:**
+
+- Use `any` in TypeScript
+- Default exports in components
+- Custom CSS outside `app/globals.css`
+- CSS-in-JS libraries (styled-components, emotion, etc.)
+- Inline styles
+- Escape hatch comments (`// @ts-ignore`, `eslint-disable`)
+- Console logs in production code
+- Magic numbers without explanation
+- Naming that doesn't follow conventions
+- Creating components without JSDoc
+- Skipping TypeScript strict mode
+- Using CSS classes without Tailwind
+
+## Recommended Patterns
+
+✅ **DO these:**
+
+- Server components by default
+- Explicit types on everything
+- JSDoc on all exports
+- Mobile-first responsive design
+- Dark mode support from start
+- Semantic HTML
+- Progressive enhancement
+- Fail gracefully
+- Test in multiple browsers
+- Document complex logic
+
+## When Uncertain
+
+1. **Check existing code** - Follow patterns already established
+2. **Read ARCHITECTURE.md** - Detailed technical decisions
+3. **Read CONTRIBUTING.md** - Development guidelines
+4. **Keep it simple** - Simpler is better
+5. **Ask before implementing** - Clarify requirements
+
+## Examples to Reference
+
+When in doubt, look at these files:
+- `app/page.tsx` - Page structure
+- `components/Navigation.tsx` - Component pattern
+- `app/resume/page.tsx` - Rendering list data
+- `lib/utils/cn.ts` - Utility pattern
+- `lib/types/resume.ts` - Type definitions
+
+## Summary for Claude
+
+You are helping develop an AI-driven portfolio website. Prioritize:
+1. **Strict adherence to patterns** - Consistency is critical for AI collaboration
+2. **Type safety** - Catch errors early with TypeScript
+3. **Clarity** - Code should be self-documenting
+4. **Testing** - Always verify responsive design and dark mode
+5. **Documentation** - JSDoc, comments explaining "why"
+
+When generating code, always:
+- Follow the established component pattern exactly
+- Include JSDoc comments
+- Use TypeScript with explicit types
+- Support dark mode
+- Test responsiveness
+- Keep it minimal and focused
+
+---
+
+**Version:** 1.0
+**Last Updated:** February 2025
+**Applies to:** All development in this repository
