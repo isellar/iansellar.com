@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ReactNode } from "react";
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -48,9 +50,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
       </head>
       <body>
         <div className="flex min-h-screen flex-col">
-          {/* Navigation will go here */}
+          <Navigation />
           <main className="flex-1">{children}</main>
-          {/* Footer will go here */}
+          <Footer />
         </div>
       </body>
     </html>
