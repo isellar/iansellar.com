@@ -23,6 +23,10 @@ const config: Config = {
         },
         accent: "#7C3AED",
       },
+      backgroundImage: {
+        "gradient-hero": "linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%)",
+        "gradient-hero-dark": "linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%)",
+      },
     },
   },
   darkMode: "class",
