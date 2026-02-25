@@ -53,15 +53,14 @@ export const Hero: React.FC<HeroProps> = ({
         className
       )}
     >
-      <div className={cn('container-custom', {
-        'text-white': isGradient,
-      })}>
+      <div className="container-custom">
         <div className="max-w-3xl mx-auto text-center">
           {/* Title */}
           <h1 className={cn(
             'text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 leading-tight',
             {
               'text-gray-900 dark:text-gray-50': !isGradient,
+              'text-white': isGradient,
             }
           )}>
             {title}
@@ -73,7 +72,7 @@ export const Hero: React.FC<HeroProps> = ({
               'text-lg sm:text-xl md:text-2xl font-semibold mb-4',
               {
                 'text-primary-600 dark:text-primary-400': !isGradient,
-                'text-white/90': isGradient,
+                'text-white': isGradient,
               }
             )}>
               {subtitle}
@@ -86,7 +85,7 @@ export const Hero: React.FC<HeroProps> = ({
               'text-base sm:text-lg md:text-xl mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed',
               {
                 'text-gray-600 dark:text-gray-300': !isGradient,
-                'text-white/80': isGradient,
+                'text-white': isGradient,
               }
             )}>
               {description}
