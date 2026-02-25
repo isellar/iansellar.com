@@ -41,19 +41,19 @@ export default function Home() {
         description={personal.summary}
         variant="gradient"
         cta={
-          <>
-            <Link href="/resume">
-              <Button variant="primary" size="lg">
-                View Full Resume
-              </Button>
-            </Link>
-            <Link href="/projects">
-              <Button variant="secondary" size="lg">
-                Explore Projects
-              </Button>
-            </Link>
-          </>
-        }
+           <>
+             <Link href="/resume">
+               <Button variant="primary" size="lg">
+                 View Full Resume
+               </Button>
+             </Link>
+             <Link href="/projects">
+               <Button variant="light" size="lg">
+                 Explore Projects
+               </Button>
+             </Link>
+           </>
+         }
       />
 
       {/* Leadership Highlights Section */}
@@ -127,18 +127,18 @@ export default function Home() {
           <p className="text-lg mb-8 text-white/90">
             Check out my full resume and explore my project portfolio
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/resume">
-              <Button variant="primary" size="lg">
-                Full Resume
-              </Button>
-            </Link>
-            <Link href="/contact">
-              <Button variant="secondary" size="lg">
-                Get in Touch
-              </Button>
-            </Link>
-          </div>
+           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+             <Link href="/resume">
+               <Button variant="primary" size="lg">
+                 Full Resume
+               </Button>
+             </Link>
+             <Link href="/contact">
+               <Button variant="light" size="lg">
+                 Get in Touch
+               </Button>
+             </Link>
+           </div>
         </div>
       </section>
     </div>

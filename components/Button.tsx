@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils/cn';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Button display variant */
-  variant?: 'primary' | 'secondary' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'light';
   /** Button size */
   size?: 'sm' | 'md' | 'lg';
   /** Display as full width */
@@ -45,6 +45,8 @@ export const Button: React.FC<ButtonProps> = ({
       'bg-gray-200 text-gray-900 hover:bg-gray-300 dark:bg-gray-800 dark:text-gray-50 dark:hover:bg-gray-700',
     ghost:
       'bg-transparent text-primary-600 hover:bg-primary-50 dark:text-primary-400 dark:hover:bg-primary-900/20',
+    light:
+      'bg-white text-gray-900 hover:bg-gray-50 shadow-lg hover:shadow-xl',
   };
 
   const sizeClasses = {
